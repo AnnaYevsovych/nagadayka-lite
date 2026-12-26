@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVP «Нагадайка Лайт»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2563c9,#0d1b3d);--ink:light-dark(#fff,#eef3fb);--app:#f4f7fd;--card:#fff;--txt:#14213d;--mut:#5b6785;--blue:#2563c9;--coral:#ff6b4a;--line:#dfe6f3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+h1{font-size:44px;line-height:1.05;margin:0 0 12px;font-weight:800}
+.lead{font-size:18px;max-width:62ch;margin:0 0 22px;opacity:.92}
+.side h2{font-size:20px;margin:26px 0 8px}
+.side ol,.side ul{margin:0;padding-left:20px}.side li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:rgb(255 255 255/.1);border-radius:16px;padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:16px}
+.note{font-size:13px;opacity:.8;margin-top:18px}
+.metric{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgb(255 255 255/.18);padding:7px 0}
+.metric b{color:#ffd2c7}
+</style>
+<div class="wrap">
+<section class="side">
+<h1>MVP «Нагадайки Лайт»</h1>
+<p class="lead">Мінімальна версія, яка перевіряє одну гіпотезу: студенти частіше виконують звички, якщо нагадування приходять на перерві між парами, а не за фіксованим часом.</p>
+<h2>Що спробувати</h2>
+<ol>
+<li>Пройдіть онбординг: оберіть звички й імпортуйте розклад групи.</li>
+<li>На екрані «Сьогодні» натисніть «Перемотати до перерви» — прийде нагадування.</li>
+<li>Відмітьте звичку одним дотиком, увімкніть «режим сесії».</li>
+<li>Відкрийте «Група» і приєднайтеся до виклику.</li>
+<li>У «Профілі» подивіться тарифи «Преміум».</li>
+</ol>
+<h2>Обсяг MVP</h2>
+<div class="cols">
+<div class="box"><h3>Входить</h3><ul><li>Імпорт розкладу пар</li><li>«Тихі пари» й нагадування на перервах</li><li>Відмітка в 1 дотик</li><li>Пауза серії, режим сесії</li><li>Виклик академгрупи</li><li>Екран підписки (тест ціни)</li></ul></div>
+<div class="box"><h3>Пізніше</h3><ul><li>Apple Health / Google Fit</li><li>Годинник</li><li>Програми від тренерів</li><li>Розширена статистика</li><li>Корпоративна версія</li></ul></div>
+</div>
+<h2>Як вимірюємо</h2>
+<div class="metric"><span>Виконання звичок після нагадування</span><b>≥ 60 %</b></div>
+<div class="metric"><span>Утримання 7-го дня (D7)</span><b>≥ 40 %</b></div>
+<div class="metric"><span>Імпорт розкладу пройшли</span><b>≥ 70 %</b></div>
+<div class="metric"><span>Натиснули «Спробувати Преміум»</span><b>≥ 8 %</b></div>
+<p class="note">Прототип для ПЗ 8, курс «Введення до ІТ-бізнесу». Розклад, група й імена — приклад даних.</p>
+</section>
+
+<style>
+.phone{justify-self:center;width:min(380px,100%);aspect-ratio:9/19;max-height:820px;background:#0b1020;border-radius:48px;padding:12px;box-shadow:0 30px 60px rgb(0 0 0/.35);position:relative}
+.scr{background:var(--app);color:var(--txt);border-radius:38px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.stat{display:flex;justify-content:space-between;padding:12px 26px 4px;font-size:13px;font-weight:700}
+.body{flex:1;overflow-y:auto;padding:8px 18px 18px}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:#fff;padding:6px 4px 14px}
+.nav button{border:0;background:none;color:var(--mut);font-size:12px;font-weight:700;padding:6px 0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button.on{color:var(--blue)}
+.nav svg{width:22px;height:22px}
+.h{font-size:24px;font-weight:800;margin:6px 0 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 10px;box-shadow:0 1px 2px rgb(20 33 61/.06)}
+.habit{display:flex;align-items:center;gap:12px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.habit .t{flex:1}.habit .t b{display:block;font-size:16px}.habit .t span{font-size:13px;color:var(--mut)}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;flex:none}
+.chk.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#e7eefc;color:var(--blue)}
+.btn{border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;padding:12px 16px;min-height:44px;width:100%}
+.btn.alt{background:#e7eefc;color:var(--blue)}.btn.co{background:var(--coral)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sw{width:52px;height:30px;border-radius:99px;background:#cfd8ea;border:0;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on::after{left:25px}
+.tl{position:relative;padding-left:16px;border-left:3px solid var(--line);margin:4px 0 10px 6px}
+.slot{margin:0 0 8px;font-size:14px}.slot b{display:block}
+.slot.cls{color:var(--mut)}.slot.brk b{color:var(--blue)}.slot.now b{color:var(--coral)}
+.bar{height:10px;border-radius:99px;background:#e7eefc;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.toast{position:absolute;left:12px;right:12px;top:-120px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 12px 30px rgb(0 0 0/.25);transition:top .35s;z-index:5;display:flex;gap:10px;align-items:flex-start}
+.toast.show{top:40px}
+.toast .ico{width:34px;height:34px;border-radius:9px;font-size:14px}
+.modal{position:absolute;inset:0;background:rgb(11 16 32/.5);display:none;align-items:flex-end;z-index:6}
+.modal.show{display:flex}
+.sheet{background:#fff;border-radius:26px 26px 0 0;padding:18px;width:100%}
+.plan{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;color:var(--txt);text-align:left;min-height:52px}
+.plan.sel{border-color:var(--blue);background:#f2f6ff}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px;background:#fff;width:100%;color:var(--txt);min-height:52px;text-align:left}
+.opt.sel{border-color:var(--blue);background:#f2f6ff}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--blue);width:22px;border-radius:99px}
+.mem{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}.mem .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+</style>
+<div class="phone" aria-label="Прототип застосунку">
+<div class="scr">
+<div class="stat"><span id="clock">10:05</span><span>5G ▮▮▮</span></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="body" id="view"></div>
+<nav class="nav" id="nav"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+</div>
+</div>
+</div>
+
+<script>
+{
+const IC={today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>',sched:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',group:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M15 15c3 0 6 1.5 6 4.5"/></svg>',me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'};
+const ALL=[{id:'water',n:'Випити склянку води',c:'#2563c9',l:'В'},{id:'walk',n:'Розім’ятися 5 хвилин',c:'#ff6b4a',l:'Р'},{id:'eyes',n:'Відпочинок для очей',c:'#1f8a7a',l:'О'},{id:'read',n:'Прочитати 10 сторінок',c:'#7b4fd0',l:'Ч'},{id:'sleep',n:'Лягти до 00:00',c:'#e0730c',l:'С'}];
+const SCHED=[{t:'08:00–09:35',n:'Об’єктно-орієнтоване програмування',k:'cls'},{t:'09:35–09:50',n:'Перерва',k:'brk'},{t:'09:50–11:25',n:'Фізика',k:'cls'},{t:'11:25–11:40',n:'Перерва',k:'brk'},{t:'11:40–13:15',n:'Введення до ІТ-бізнесу',k:'cls'},{t:'13:15–13:50',n:'Велика перерва',k:'brk'}];
+const S={tab:'onb',step:0,pick:new Set(['water','walk','eyes']),done:new Set(),session:false,paused:false,joined:false,plan:'sem',streak:6,time:'10:05'};
+const $=id=>document.getElementById(id);
+const tabs=[['today','Сьогодні'],['sched','Розклад'],['group','Група'],['me','Профіль']];
+function nav(){$('nav').style.display=S.tab==='onb'?'none':'grid';$('nav').innerHTML=tabs.map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${IC[k]}${n}</button>`).join('')}
+function habits(){return ALL.filter(h=>S.pick.has(h.id)).slice(0,S.session?2:5)}
+const V={
+onb(){const st=S.step,dots=`<div class="dots">${[0,1,2].map(i=>`<i class="${i===st?'on':''}"></i>`).join('')}</div>`;
+if(st===0)return `<p class="h" style="margin-top:30px">Привіт! Я Нагадайка</p><p class="sub">Оберіть звички, які хочете тримати. До 5 — безкоштовно.</p>${ALL.map(h=>`<button class="opt ${S.pick.has(h.id)?'sel':''}" data-pick="${h.id}"><span class="ico" style="background:${h.c}">${h.l}</span>${h.n}</button>`).join('')}${dots}<button class="btn" data-next>Далі</button>`;
+if(st===1)return `<p class="h" style="margin-top:30px">Ваш розклад пар</p><p class="sub">Нагадування прийдуть на перервах, а під час пар — тиша.</p><div class="card"><div class="row"><span>Університет</span><b>ХНУРЕ (cist)</b></div></div><div class="card"><div class="row"><span>Група</span><b>ПЗПІ-25-1</b></div></div><div class="card" id="imp"><div class="row"><span>Імпорт</span><span class="pill">${S.imported?'6 пар на тиждень ✓':'очікує'}</span></div></div>${S.imported?'':'<button class="btn alt" data-import>Імпортувати розклад</button>'}${dots}<button class="btn" data-next ${S.imported?'':'style="opacity:.5"'}>Далі</button><p class="sub" style="margin-top:8px;text-align:center">Можна пропустити й додати пізніше</p>`;
+return `<p class="h" style="margin-top:30px">Готово!</p><p class="sub">Ми знайшли 6 вікон на перервах сьогодні. Перше нагадування — о 11:25.</p><div class="tl">${SCHED.slice(0,4).map(s=>`<div class="slot ${s.k}"><b>${s.t}</b>${s.n}</div>`).join('')}</div>${dots}<button class="btn" data-finish>Почати</button>`},
+today(){const hs=habits(),n=hs.filter(h=>S.done.has(h.id)).length;
+return `<p class="sub" style="margin:4px 0 0">Понеділок · ${S.time}</p><p class="h">Сьогодні</p>
+<div class="card"><div class="row"><b>${n} з ${hs.length} виконано</b><span class="pill">🔥 ${S.streak+(n===hs.length&&hs.length?1:0)} днів</span></div><div class="bar" style="margin-top:8px"><i style="width:${hs.length?n/hs.length*100:0}%"></i></div></div>
+${S.session?'<div class="card" style="background:#fff3ef"><b>Режим сесії</b><br><span style="font-size:14px;color:var(--mut)">Лише 2 головні звички, серія не згорить.</span></div>':''}
+${hs.map(h=>`<div class="card habit"><span class="ico" style="background:${h.c}">${h.l}</span><span class="t"><b>${h.n}</b><span>${S.done.has(h.id)?'Виконано':'Наступне вікно: 11:25, перерва'}</span></span><button class="chk ${S.done.has(h.id)?'done':''}" data-done="${h.id}" aria-label="Відмітити: ${h.n}">${S.done.has(h.id)?'✓':''}</button></div>`).join('')}
+<button class="btn co" data-ff style="margin-top:4px">Перемотати до перерви (11:25)</button>
+<div class="card row" style="margin-top:10px"><span><b>Режим сесії</b><br><span style="font-size:13px;color:var(--mut)">Менше звичок на час екзаменів</span></span><button class="sw ${S.session?'on':''}" data-sess aria-label="Режим сесії"></button></div>
+<div class="card row"><span><b>Пауза серії</b><br><span style="font-size:13px;color:var(--mut)">${S.paused?'Серія на паузі до завтра':'Хворієте чи їдете? Серія не згорить'}</span></span><button class="sw ${S.paused?'on':''}" data-pause aria-label="Пауза серії"></button></div>`},
+sched(){return `<p class="h">Розклад</p><p class="sub">ПЗПІ-25-1 · імпортовано з cist</p><div class="tl">${SCHED.map(s=>`<div class="slot ${s.k}"><b>${s.t}${s.k==='cls'?' · тихо':' · нагадування'}</b>${s.n}</div>`).join('')}</div><div class="card"><b>«Тихі пари»</b><br><span style="font-size:14px;color:var(--mut)">Під час пар режим «не турбувати» вмикається сам.</span></div>`},
+group(){const m=[['Анна',7,'#2563c9'],['Єлизавета',6,'#ff6b4a'],['Софія',6,'#1f8a7a'],['Дмитро',4,'#7b4fd0'],['Олена',3,'#e0730c']];
+return `<p class="h">Група ПЗПІ-25-1</p><p class="sub">Виклик тижня від старости</p><div class="card"><b>💧 8 склянок води щодня</b><p style="margin:6px 0;font-size:14px;color:var(--mut)">${S.joined?'Ви в команді! 18 з 24 студентів':'Вже 17 з 24 студентів'} · до неділі</p><div class="bar"><i style="width:${S.joined?75:71}%"></i></div></div>${S.joined?'':'<button class="btn" data-join>Приєднатися до виклику</button>'}<p style="font-weight:800;margin:14px 0 4px">Лідери групи</p>${m.map(([n,d,c])=>`<div class="mem"><span class="av" style="background:${c}">${n[0]}</span><span style="flex:1">${n}</span><b>${d} днів</b></div>`).join('')}<div class="card" style="margin-top:10px"><b>ПЗПІ-25-1 — 2-е місце</b> серед груп факультету</div>`},
+me(){return `<p class="h">Профіль</p><p class="sub">Безкоштовна версія · 3 з 5 звичок</p><div class="card"><b>Цей тиждень</b><div style="display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:8px">${[80,100,60,100,40,0,0].map((v,i)=>`<div style="flex:1;text-align:center;font-size:11px;color:var(--mut)"><div style="height:${v*.5}px;background:${v?'var(--blue)':'var(--line)'};border-radius:6px;margin-bottom:3px;min-height:4px"></div>${'ПнВтСрЧтПтСбНд'.substr(i*2,2)}</div>`).join('')}</div></div><div class="card" style="background:#2563c9;color:#fff"><b>Нагадайка Преміум</b><p style="margin:4px 0 10px;font-size:14px">Режим сесії, віджет, хмарна копія, необмежено звичок.</p><button class="btn" style="background:#fff;color:#2563c9" data-pay>Спробувати 7 днів безкоштовно</button></div><div class="card row"><span>Університет і група</span><b>ХНУРЕ · ПЗПІ-25-1</b></div><div class="card row"><span>Тихі пари</span><b>увімкнено</b></div>`}
+};
+function render(){$('view').innerHTML=V[S.tab]();$('clock').textContent=S.time;nav()}
+function toast(h){const t=$('toast');t.innerHTML=`<span class="ico" style="background:${h.c}">${h.l}</span><span><b>Нагадайка · перерва 15 хв</b><br>${h.n}? Зараз саме час 🙂</span>`;t.classList.add('show');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('show'),3500)}
+function pay(){const P=[['month','Місяць','79 грн'],['sem','Семестр','299 грн · ≈60 грн/міс'],['year','Рік','549 грн · ≈46 грн/міс']];
+$('sheet').innerHTML=`<p class="h" style="font-size:20px">Оберіть тариф</p>${P.map(([k,n,p])=>`<button class="plan ${S.plan===k?'sel':''}" data-plan="${k}"><b>${n}</b><span>${p}</span></button>`).join('')}<p class="sub" style="margin:6px 0">Для групи від 10 осіб — 199 грн/студента за семестр.</p><button class="btn" data-close>Продовжити (тест ціни)</button>`;$('modal').classList.add('show')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.tab){S.tab=d.tab}
+else if(d.pick){S.pick.has(d.pick)?S.pick.delete(d.pick):S.pick.add(d.pick)}
+else if('import' in d){S.imported=true}
+else if('next' in d){if(S.step===1&&!S.imported)S.imported=true;S.step++}
+else if('finish' in d){S.tab='today'}
+else if(d.done){S.done.has(d.done)?S.done.delete(d.done):S.done.add(d.done)}
+else if('ff' in d){S.time='11:25';const h=habits().find(h=>!S.done.has(h.id));if(h)setTimeout(()=>toast(h),150)}
+else if('sess' in d){S.session=!S.session}
+else if('pause' in d){S.paused=!S.paused}
+else if('join' in d){S.joined=true}
+else if('pay' in d){pay();return}
+else if(d.plan){S.plan=d.plan;pay();return}
+else if('close' in d){$('modal').classList.remove('show');return}
+else return;
+render()});
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('show')});
+render();
+}
+</script>
+</body>
+</html>
